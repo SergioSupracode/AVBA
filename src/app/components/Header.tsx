@@ -4,7 +4,15 @@ import { useState } from 'react';
 import useOnclickOutside from 'react-cool-onclickoutside';
 import { IoMenu } from 'react-icons/io5';
 
-export const Header = () => {
+export const Header = ({
+  logo,
+  longTitle,
+  shortTitle,
+}: {
+  logo: string;
+  longTitle: string;
+  shortTitle: string;
+}) => {
   const [isNavbarOpen, setNavbarOpen] = useState(false);
 
   const toggleNavbar = () => {
@@ -31,23 +39,24 @@ export const Header = () => {
       <header className="flex items-center justify-between p-4 bg-amber-50 text-white rounded-lg shadow-md w-full">
         <div className="flex items-center justify-between w-full">
           <div className="flex items-center gap-1">
-            <Image
-              src="/avba.png"
-              alt="Logo"
-              width={32}
-              height={32}
-              className="mr-2"
-            />
+            {logo && (
+              <Image
+                src={logo || ''}
+                alt="Logo"
+                width={32}
+                height={32}
+                className="mr-2"
+              />
+            )}
             <h1 className="text-base font-semibold text-gray-800 md:block hidden">
-              Asociación de Voluntarios por el Bienestar Animal de Láchar y
-              Peñuelas
+              {longTitle}
             </h1>
             <h1 className="text-base font-semibold text-gray-800 md:hidden block">
-              AVBA
+              {shortTitle}
             </h1>
           </div>
           <button
-            className="roundend text-black text-2xl bg-amber-100 p-2 rounded-md shadow-md hover:bg-amber-200 focus:outline-none"
+            className="roundend text-black text-2xl bg-amber-100 p-2 cursor-pointer rounded-md shadow-md hover:bg-amber-200 focus:outline-none"
             onClick={toggleNavbar}
           >
             <IoMenu />

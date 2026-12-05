@@ -1,83 +1,93 @@
-import { FaXTwitter } from 'react-icons/fa6';
-import { FaTiktok } from 'react-icons/fa';
-import { FaInstagram } from 'react-icons/fa6';
-import { FaFacebook } from 'react-icons/fa';
-import { FaWhatsapp } from 'react-icons/fa';
-import { MdOutlineMailOutline } from 'react-icons/md';
+import { JSX } from 'react';
+import {
+  FaFacebook,
+  FaWhatsapp,
+  FaXTwitter,
+  FaTiktok,
+  FaInstagram,
+  FaEnvelope,
+} from 'react-icons/fa6';
 
-export const Footer = () => {
-  const socialLinks = [
-    {
-      name: 'Facebook',
-      url: 'https://www.facebook.com/share/1YeHe3MQwj/?mibextid=wwXIfr',
-      icon: <FaFacebook />,
-    },
-    {
-      name: 'Instagram',
-      url: 'https://www.instagram.com/avba.lachar?igsh=d2R4eGRjYXh1eTlz&utm_source=qr',
-      icon: <FaInstagram />,
-    },
-    {
-      name: 'Twitter/X',
-      url: 'https://x.com/AVBAanimales?t=RK3UA8cA4UiUU2-jz0KXZg&s=08',
-      icon: <FaXTwitter />,
-    },
-    {
-      name: 'Tiktok',
-      url: 'https://www.tiktok.com/@refugioavba?_t=ZN-8wLhMe6qmZS&_r=1',
-      icon: <FaTiktok />,
-    },
-    {
-      name: 'Whatsapp',
-      url: 'https://wa.me/34657236105',
-      icon: <FaWhatsapp />,
-    },
-    {
-      name: 'Email',
-      url: 'mailto:avbaanimales@gmail.com',
-      icon: <MdOutlineMailOutline />,
-    },
-  ];
+export const Footer = ({
+  socialNetwork = [],
+}: {
+  socialNetwork?: { label: string; icon: string; link: string }[];
+}) => {
+  const iconMap: Record<string, JSX.Element> = {
+    FaXTwitter: <FaXTwitter />,
+    FaTiktok: <FaTiktok />,
+    FaInstagram: <FaInstagram />,
+    FaFacebook: <FaFacebook />,
+    FaWhatsapp: <FaWhatsapp />,
+    FaEnvelope: <FaEnvelope />,
+  };
 
   return (
-    <div className="w-screen z-10" id="contact">
-      <div className="grid grid-cols-2 md:grid-cols-6 gap-4 bg-gray-800 text-white p-2">
-        {socialLinks.map((link) => (
-          <div
-            key={link.name}
-            className="flex items-center justify-center p-1 hover:bg-gray-700 rounded-md transition duration-300"
-          >
+    <footer
+      id="contact"
+      className="relative w-full bg-gray-900 text-white overflow-hidden z-10"
+    >
+      {/* Sección principal del footer con contenido */}
+      <div className="container mx-auto px-4 pb-8 md:pb-12">
+        {/* Contenedor de Redes Sociales */}
+        <div className="mb-8 border-b border-gray-700 pb-8">
+          <h3 className="text-xl md:text-2xl font-bold text-center text-amber-300 mb-6 animate-fade-in-down">
+            Conéctate con Nosotros
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            {socialNetwork.length > 0 ? (
+              socialNetwork.map((social) => (
+                <div
+                  key={social.label}
+                  className="flex items-center cursor-pointer justify-center p-2 rounded-lg bg-gray-800 hover:bg-amber-600 transition duration-300 ease-in-out transform hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <a
+                    href={social.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white text-lg font-medium flex items-center gap-3"
+                  >
+                    {/* Asegúrate de que `iconMap` devuelve un componente React válido */}
+                    {social.icon && iconMap[social.icon] ? (
+                      <span className="text-2xl">{iconMap[social.icon]}</span>
+                    ) : null}
+                    {social.label}
+                  </a>
+                </div>
+              ))
+            ) : (
+              <p className="col-span-full text-center text-gray-400">
+                No hay redes sociales configuradas.
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Sección de Copyright */}
+        <div className="text-center mb-4">
+          <p className="text-sm text-gray-400">
+            © {new Date().getFullYear()} Asociación de Voluntarios por el
+            Bienestar Animal de Láchar y Peñuelas.
+            <br className="md:hidden" />
+            Todos los derechos reservados.
+          </p>
+        </div>
+
+        {/* Sección "Powered by" */}
+        <div className="text-center">
+          <p className="text-sm text-gray-500">
+            Desarrollado con cariño por{' '}
             <a
-              href={link.url}
+              href="https://www.supracode.eu"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white text-lg font-base flex items-center gap-2"
+              className="text-amber-400 hover:text-amber-300 hover:underline font-semibold transition duration-300"
             >
-              {link.icon}
-              {link.name}
+              Supracode.eu
             </a>
-          </div>
-        ))}
+          </p>
+        </div>
       </div>
-      <div className="flex items-center justify-center bg-gray-800 text-gray-800 p-2  w-full">
-        <p className="text-sm text-center text-amber-100">
-          © {new Date().getFullYear()} Asociación de Voluntarios por el
-          Bienestar Animal de Láchar y Peñuelas. Todos los derechos reservados.
-        </p>
-      </div>
-      <footer className="flex items-center justify-center bg-gray-800 text-white p-4 w-full">
-        <p className="text-base">
-          Powered by{' '}
-          <a
-            href="https://www.supracode.eu"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-500 hover:underline font-bold"
-          >
-            Supracode.eu
-          </a>
-        </p>
-      </footer>
-    </div>
+    </footer>
   );
 };

@@ -1,95 +1,95 @@
 import Image from 'next/image';
 
-export const Donations = () => {
-  const donations = [
-    {
-      logo: '/teaming_logo.jpg',
-      alt: 'Teaming',
-      title: 'Teaming',
-      description: (
-        <a
-          href="https://www.teaming.net/avbaanimales-grupo"
-          target="_blank"
-          className="text-gray-800 underline font-bold md:text-base text-xs"
-        >
-          Desde 1 € al mes
-        </a>
-      ),
-      imageSize: 30,
-    },
-    {
-      logo: '/Bizum.svg',
-      alt: 'Bizum',
-      title: 'Bizum',
-      imageSize: 20,
-      description:
-        '684173059 o con el código 06382 en la sección de "Donar" de la aplicación',
-    },
-    {
-      logo: '/paypal.png',
-      alt: 'PayPal',
-      title: 'PayPal',
-      imageSize: 30,
-      description: 'avba.lachar@gmail.com',
-    },
-    {
-      logo: '/caixabank.png',
-      alt: 'CaixaBank',
-      title: 'Transferencia bancaria',
-      imageSize: 25,
-      description: 'IBAN: ES44 2100 1190 7002 0016 6195     SWIFT: CAIXESBBXXX',
-    },
-  ];
-
+export const Donations = ({
+  title,
+  description,
+  descriptionExtra,
+  donations,
+}: {
+  title: string;
+  description: string;
+  descriptionExtra?: string;
+  donations?: {
+    id: string;
+    title: string;
+    image_size: number;
+    description: string;
+    link?: string;
+    image?: {
+      id: string;
+      url: string;
+      alternativeText?: string;
+    };
+  }[];
+}) => {
   return (
     <section
       id="dona"
-      className="bg-[url('/donations.png')] bg-contain bg-repeat w-full flex flex-col items-center justify-center relative md:p-8 p-4"
+      className="relative flex w-full flex-col items-center justify-center bg-[url('/donations.png')] bg-center bg-repeat p-4 md:p-10" // Ajustes de fondo y padding
     >
-      <div className="bg-[rgba(255,255,255,0.85)] mx-auto rounded shadow-xl p-4 md:px-8 px-4 h-full w-full">
-        <h1 className="text-2xl font-bold text-center">
-          ¿Cómo puedo hacer una donación?
+      <div className="w-full rounded-2xl bg-white/90  shadow-2xl backdrop-blur-sm p-6 md:p-10">
+        <h1 className="mb-6 text-center text-3xl font-extrabold text-gray-800 md:text-4xl">
+          {title}
         </h1>
-        <p className="font-light text-justify text-lg mt-4">
-          La Asociación de Voluntarios por el Bienestar Animal de Láchar y
-          Peñuelas es una entidad sin ánimo de lucro con muy pocos recursos. POR
-          DESGRACIA, RESCATAR ANIMALES CUESTA MUY CARO En 2023, gastamos unos
-          <span className="text-amber-500 font-bold px-2">35.000€</span> solo en
-          veterinarios, y cada mes nuestros gatos comen alrededor de 200kg de
-          pienso. También necesitan arena, mantas, rascadores, juguetes y mil
-          otras cosas para tener una vida digna y feliz.
+
+        <p
+          className="mb-6 text-justify text-lg font-light leading-relaxed text-gray-700"
+          dangerouslySetInnerHTML={{ __html: description }}
+        />
+
+        <p className="mb-8 px-2 text-center text-xl font-semibold text-amber-600">
+          {descriptionExtra}
         </p>
-        <p className="text-amber-500 font-bold px-2 text-center mt-4">
-          SIN DONACIONES, NO PODEMOS SEGUIR AYUDANDO A GATOS ABANDONADOS
-        </p>
-        <div className="grid grid-cols-1 gap-4 mt-4">
-          {donations.map((donation) => (
-            <div
-              key={donation.title}
-              className="flex flex-row items-start justify-start gap-2 bg-amber-50 md:p-2 p-1 rounded-lg shadow-md"
-            >
-              <Image
-                src={donation.logo}
-                alt={donation.alt}
-                width={donation.imageSize}
-                height={donation.imageSize}
-                className="rounded"
-              />
-              <div>
-                <h1 className="font-light text-xl">{donation.title}</h1>
-                <p className="text-xs md:text-base font-medium">
-                  {donation.description}
-                </p>
-              </div>
-            </div>
-          ))}
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {donations?.map((donation) => {
+            const {
+              title: donationTitle,
+              description: donationDescription,
+              image,
+              image_size,
+            } = donation;
+
+            const imageUrl = image?.url || '';
+            const imageAlt = image?.alternativeText || donationTitle;
+
+            return (
+              <a
+                key={donationTitle}
+                className="flex transform flex-col items-center justify-center gap-4 rounded-xl bg-amber-50 p-4 text-center shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl" // Estilo y efectos hover
+                href={donation?.link || undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {imageUrl && (
+                  <Image
+                    src={imageUrl}
+                    alt={imageAlt}
+                    width={image_size}
+                    height={image_size}
+                    className="h-20 w-20 rounded-md object-contain shadow-sm aspect-square"
+                  />
+                )}
+                <div className="flex flex-col">
+                  <h3 className="mb-1 text-xl font-semibold text-gray-800">
+                    {donationTitle}
+                  </h3>
+                  <p className="text-sm font-medium text-gray-600">
+                    {donationDescription}
+                  </p>
+                </div>
+              </a>
+            );
+          })}
         </div>
-        <p className="font-light text-justify text-lg mt-4">
+
+        <p className="mt-10 text-justify text-lg font-light leading-relaxed text-gray-700">
           Si quieres ayudar de alguna otra manera (por ejemplo, como voluntario
           o con una compra directa de comida, arena, etc), ponte en contacto con
           nosotros.
         </p>
-        <p className="font-bold text-amber-500 text-center text-xl mt-2">
+
+        <p className="mt-4 text-center text-2xl font-extrabold text-amber-600">
           ¡Muchas gracias!
         </p>
       </div>
